@@ -14,6 +14,13 @@
   }
   root.classList.add('motion');
 
+  // Site videos play only while on screen (saves battery and data).
+  const videoIO=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    const v=entry.target;
+    if(entry.isIntersecting){v.play().catch(()=>{})}else{v.pause()}
+  }),{threshold:.15});
+  document.querySelectorAll('.site-video').forEach(v=>videoIO.observe(v));
+
   // Stagger children of [data-stagger] and sibling image frames.
   document.querySelectorAll('[data-stagger]').forEach(parent=>{
     [...parent.children].forEach((child,i)=>{child.setAttribute('data-reveal','');child.style.setProperty('--i',i)});

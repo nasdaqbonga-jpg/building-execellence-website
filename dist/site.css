@@ -293,3 +293,30 @@ h2.section-label,.services h2.section-label,.process h2.section-label,.faq h2.se
 @media(max-width:800px){.work-head .swipe-hint{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.85rem;font-weight:600}.swipe-hint::after{content:'';width:34px;height:1px;background:currentColor;animation:hint 1.8s ease-in-out infinite}}
 @keyframes hint{50%{transform:translateX(8px)}}
 @media(prefers-reduced-motion:reduce){.swipe-hint::after{animation:none}}
+
+/* ===== v22: site video in the hero and Our standard ===== */
+.hero{background:var(--navy)}
+.hero-media{position:absolute;inset:0;margin:0;overflow:hidden;background:var(--navy)}
+.hero-media video,.video-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.hero-media figcaption{display:none}
+@media(min-width:801px){
+  .hero-media{left:auto;width:40%}
+  .hero .veil{display:none}
+  .hero-copy{max-width:60%;padding-right:4%}
+  .hero h1 .display{font-size:clamp(3.4rem,6.1vw,7rem)}
+  .hero-media::after{content:'';position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgba(1,1,1,.62),transparent)}
+  .hero-media figcaption{display:flex;align-items:center;gap:12px;position:absolute;z-index:1;left:28px;right:28px;bottom:28px;color:var(--cream);font-size:.85rem}
+  .hero-media figcaption::before{content:'';width:28px;height:1px;background:var(--gold);flex:none}
+  .scroll-cue{right:auto;left:57%}
+}
+.standard .standard-media{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.standard .standard-media .video-frame,.standard .standard-media .ph{height:min(46vw,680px);overflow:hidden;background:#d9d2c7}
+.standard .standard-media figcaption{grid-column:1/-1}
+@media(max-width:800px){
+  .standard .standard-media{grid-template-columns:1fr}
+  .standard .standard-media .video-frame{height:118vw}
+  .standard .standard-media .ph{height:62vw}
+}
+.standard figcaption{text-transform:none;letter-spacing:0;font-size:.85rem;color:#5c626b}
+@media(min-width:801px){.scroll-cue{left:54%}}
+@media(max-width:800px){.hero .veil{background:linear-gradient(180deg,rgba(17,27,46,.62) 0%,rgba(17,27,46,.52) 34%,rgba(1,1,1,.72) 62%,rgba(1,1,1,.86) 100%)}}
