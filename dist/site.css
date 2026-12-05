@@ -345,3 +345,5 @@ h2.section-label,.services h2.section-label,.process h2.section-label,.faq h2.se
   .standard-caption{margin-top:12px}
 }
 @media(max-width:800px){.br-wide{display:none}}
+.hero .actions{margin-top:40px}
+@media(max-width:800px){.hero .actions{margin-top:32px}.hero-copy{padding-bottom:16%}}
