@@ -4,6 +4,17 @@
   const year=document.getElementById('year');
   if(year)year.textContent=new Date().getFullYear();
 
+  // Count WhatsApp taps in Google Ads / Analytics.
+  document.querySelectorAll('[data-wa]').forEach(link=>link.addEventListener('click',()=>{
+    if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',{event_category:'enquiry',event_label:link.className||'link'});
+  }));
+
+  // Hide the floating WhatsApp button while the enquiry form is on screen (it has its own link).
+  const waFloat=document.querySelector('.wa-float'),contact=document.getElementById('contact');
+  if(waFloat&&contact&&'IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>waFloat.classList.toggle('wa-hidden',e.isIntersecting),{threshold:.25}).observe(contact);
+  }
+
   const setNav=()=>nav&&nav.classList.toggle('scrolled',window.scrollY>60);
   setNav();
 

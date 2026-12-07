@@ -347,3 +347,24 @@ h2.section-label,.services h2.section-label,.process h2.section-label,.faq h2.se
 @media(max-width:800px){.br-wide{display:none}}
 .hero .actions{margin-top:40px}
 @media(max-width:800px){.hero .actions{margin-top:32px}.hero-copy{padding-bottom:16%}}
+
+/* ===== v25: WhatsApp and socials ===== */
+.footer-main{grid-template-columns:minmax(260px,1.45fr) repeat(4,minmax(130px,1fr));gap:5%}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;font-size:.9rem;box-shadow:0 10px 30px rgba(1,1,1,.28);transition:transform .25s ease,box-shadow .25s ease}
+.wa-float svg{width:28px;height:28px;flex:none}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(1,1,1,.34)}
+.wa-float:focus-visible,.wa-inline:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.js .wa-float{opacity:0;translate:0 20px;animation:heroIn .8s cubic-bezier(.2,.7,.2,1) 1.4s forwards}
+.wa-inline{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--cream);font-weight:600;border-bottom:1px solid rgba(198,166,106,.6);padding-bottom:4px}
+.wa-inline svg{width:22px;height:22px;color:#25d366;flex:none}
+@media(max-width:1000px){.footer-main{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+  .wa-float{right:16px;bottom:16px;width:56px;height:56px;padding:0;justify-content:center}
+  .wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .footer-main{grid-template-columns:1fr 1fr}
+  .footer-intro{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.js .wa-float{animation:none;opacity:1;translate:none}}
+.wa-inline b{font-weight:700}
+.wa-float.wa-hidden{opacity:0!important;pointer-events:none;transform:translateY(16px)}
+.wa-float{transition:transform .25s ease,box-shadow .25s ease,opacity .3s ease}
