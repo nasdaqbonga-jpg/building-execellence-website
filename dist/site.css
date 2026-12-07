@@ -368,3 +368,5 @@ h2.section-label,.services h2.section-label,.process h2.section-label,.faq h2.se
 .wa-inline b{font-weight:700}
 .wa-float.wa-hidden{opacity:0!important;pointer-events:none;transform:translateY(16px)}
 .wa-float{transition:transform .25s ease,box-shadow .25s ease,opacity .3s ease}
+.consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.footer-bottom a[href="privacy.html"]{color:inherit;text-decoration:underline;text-underline-offset:2px}
