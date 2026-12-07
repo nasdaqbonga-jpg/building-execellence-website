@@ -85,7 +85,7 @@ form.addEventListener('submit',async event=>{
   }
   const subject=`Private project enquiry — ${data.get('name')}`;
   const body=[`Name: ${data.get('name')}`,`Email: ${data.get('email')}`,`Mobile: ${data.get('phone')}`,`Estate / suburb: ${data.get('location')}`,`Preferred start: ${data.get('start')}`,`Drawing status: ${data.get('drawings')}`,`Approximate size: ${formatValue(size.value,' m²')}`,`Delivery scope: ${data.get('scope')}`,`Indicative budget: R${Number(budget.value).toLocaleString('en-ZA')}${budget.value==='40000000'?'+':''}`].join('\n');
-  const link=`mailto:projects@buildingexcellence.co.za?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const link=`mailto:s.h.gumede@buildingexecellence.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   document.getElementById('successEyebrow').textContent='ENQUIRY PREPARED';document.getElementById('successTitle').textContent='Thank you. Your project brief is ready.';document.getElementById('successMessage').textContent='Your email application will open with the project details completed. Send it and our team will contact you privately after review.';document.getElementById('emailEnquiry').href=link;document.getElementById('emailEnquiry').hidden=false;
   steps[current].classList.remove('active');form.querySelector('.form-progress').hidden=true;form.querySelector('.form-success').hidden=false;
   window.location.href=link;

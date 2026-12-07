@@ -6,7 +6,10 @@
 
   // Count WhatsApp taps in Google Ads / Analytics.
   document.querySelectorAll('[data-wa]').forEach(link=>link.addEventListener('click',()=>{
-    if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',{event_category:'enquiry',event_label:link.className||'link'});
+    if(typeof window.gtag!=='function')return;
+    // Google Ads conversion: "WhatsApp click"
+    window.gtag('event','conversion',{send_to:'AW-18489592229/HN9WCKyqlccdEKWTw_BE'});
+    window.gtag('event','whatsapp_click',{event_category:'enquiry',event_label:link.className||'link'});
   }));
 
   // Hide the floating WhatsApp button while the enquiry form is on screen (it has its own link).
