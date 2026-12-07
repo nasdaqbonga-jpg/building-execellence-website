@@ -71,7 +71,7 @@ form.addEventListener('submit',async event=>{
   const data=new FormData(form);
   const submitButton=form.querySelector('.submit-button');
   submitButton.disabled=true;submitButton.firstChild.textContent='Submitting… ';
-  const record={preferred_start:data.get('start'),drawings_status:data.get('drawings'),size_sqm:Number(size.value),delivery_scope:data.get('scope'),indicative_budget_zar:Number(budget.value),full_name:data.get('name'),email:data.get('email'),mobile:`'${data.get('phone')}`,estate_or_suburb:data.get('location'),consent:data.get('consent')==='on',submission_id:crypto.randomUUID()};
+  const record={preferred_start:data.get('start'),drawings_status:data.get('drawings'),size_sqm:Number(size.value),delivery_scope:data.get('scope'),indicative_budget_zar:Number(budget.value),full_name:data.get('name'),email:data.get('email'),mobile:`'${data.get('phone')}`,estate_or_suburb:data.get('location'),consent:data.get('consent')==='on',submission_id:makeId()};
   const config=window.BUILDING_EXECELLENCE_GOOGLE_SHEETS||{};
   if(config.webAppUrl){
     try{
@@ -90,4 +90,5 @@ form.addEventListener('submit',async event=>{
   steps[current].classList.remove('active');form.querySelector('.form-progress').hidden=true;form.querySelector('.form-success').hidden=false;
   window.location.href=link;
 });
+function makeId(){return (window.crypto&&typeof crypto.randomUUID==='function')?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
 function formatValue(value,suffix){return Number(value).toLocaleString('en-ZA')+suffix+(value==='3000'?'+':'')}

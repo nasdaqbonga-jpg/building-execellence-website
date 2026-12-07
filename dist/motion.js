@@ -129,6 +129,10 @@
     if(!ticking){ticking=true;requestAnimationFrame(update)}
   },{passive:true});
   window.addEventListener('resize',()=>{layoutWork();update()});
-  window.addEventListener('load',()=>{layoutWork();update()});
+  window.addEventListener('load',()=>{
+    layoutWork();update();
+    // Re-apply a #section link once the gallery height is known.
+    if(location.hash){const target=document.querySelector(location.hash);if(target)requestAnimationFrame(()=>target.scrollIntoView())}
+  });
   update();
 })();
